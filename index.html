@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wave Animation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 32px;
+    }
+
+    button {
+      padding: 18px 50px;
+      font-size: 28px;
+      background: #e60000;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(230, 0, 0, 0.4);
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #ff1a1a;
+      transform: scale(1.05);
+    }
+
+    #fingerContainer {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: none;
+    }
+
+    #finger {
+      font-size: 180px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-15deg);
+      filter: drop-shadow(0 10px 30px rgba(255, 255, 255, 0.6));
+      transition: transform 0.2s;
+    }
+
+    /* Main rocking animation */
+    #fingerContainer.active #finger {
+      display: block;
+      animation: middleFingerRock 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes middleFingerRock {
+      0% {
+        transform: translate(-50%, -50%) rotate(-35deg) scale(1);
+      }
+      100% {
+        transform: translate(-50%, -45%) rotate(45deg) scale(1.12);
+      }
+    }
+
+    /* Extra shake effect */
+    #fingerContainer.shake #finger {
+      animation: middleFingerRock 0.8s ease-in-out 3;
+    }
+
+    .text {
+      margin-top: 40px;
+      font-size: 22px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Click to Start the Show</h1>
+  <button id="startBtn">START</button>
+
+  <div id="fingerContainer">
+    <div id="finger">🖕</div>
+  </div>
+
+  <div class="text" id="message"></div>
+
+  <script>
+    const button = document.getElementById('startBtn');
+    const container = document.getElementById('fingerContainer');
+    const finger = document.getElementById('finger');
+    const message = document.getElementById('message');
+
+    button.addEventListener('click', () => {
+      button.style.display = 'none';           // Hide button
+      container.style.display = 'block';       // Show finger
+      container.classList.add('active');       // Start main animation
+
+      message.textContent = "Fuck Yeah! 🔥";
+
+      // Add a stronger shake after 1 second
+      setTimeout(() => {
+        container.classList.add('shake');
+      }, 800);
+
+      // Remove extra shake after it finishes
+      setTimeout(() => {
+        container.classList.remove('shake');
+      }, 3200);
+    });
+  </script>
+
+</body>
+</html>
